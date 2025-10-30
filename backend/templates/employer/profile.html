@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Company Profile – Employer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal: { 50: '#f0fdfa', 600: '#0d9488', 700: '#0f766e' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Desktop Sidebar -->
+  <div class="hidden md:fixed md:inset-y-0 md:left-0 md:w-64 md:bg-white md:shadow-lg md:flex md:flex-col">
+    <div class="p-6">
+      <h2 class="text-2xl font-bold text-teal-700">JobFinder</h2>
+    </div>
+    <nav class="flex-1 px-4 space-y-2">
+      <a href="/employer/dashboard" class="flex items-center p-3 rounded-lg text-gray-700 hover:bg-teal-50 hover:text-teal-700 transition">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Dashboard
+      </a>
+      <a href="/employer/post-job" class="flex items-center p-3 rounded-lg text-gray-700 hover:bg-teal-50 hover:text-teal-700 transition">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        Post Job
+      </a>
+      <a href="/employer/my-jobs" class="flex items-center p-3 rounded-lg text-gray-700 hover:bg-teal-50 hover:text-teal-700 transition">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        My Jobs
+      </a>
+      <a href="/employer/applicants" class="flex items-center p-3 rounded-lg text-gray-700 hover:bg-teal-50 hover:text-teal-700 transition">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        Applicants
+      </a>
+      <a href="/employer/profile" class="flex items-center p-3 rounded-lg bg-teal-50 text-teal-700 font-medium">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0H5a2 2 0 00-2 2h18a2 2 0 00-2-2zM9 9h6m-6 4h6"/></svg>
+        Company
+      </a>
+    </nav>
+    <div class="p-4 border-t">
+      <a href="/logout" class="flex items-center p-3 text-red-600 hover:bg-red-50 rounded-lg transition">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Logout
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="md:ml-64 p-6">
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-900">Company Profile</h1>
+      <button onclick="toggleEdit()" class="bg-teal-600 text-white px-6 py-2 rounded-lg hover:bg-teal-700 transition">
+        Edit Profile
+      </button>
+    </div>
+
+    <!-- Profile Display -->
+    <div id="profileView" class="space-y-8">
+      <!-- Header -->
+      <div class="bg-white p-6 rounded-xl shadow-sm border flex items-center space-x-6">
+        <div class="bg-gray-200 border-2 border-dashed rounded-lg w-24 h-24 flex items-center justify-center">
+          <span class="text-3xl font-bold text-gray-500">ABC</span>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900">ABC Plumbing Ltd</h2>
+          <p class="text-gray-600">Plumbing & Maintenance Services • Nairobi</p>
+          <div class="flex items-center mt-2 text-sm text-gray-600">
+            <span class="mr-4">📞 +254 700 123 456</span>
+            <span>📧 info@abcplumbing.co.ke</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-xl shadow-sm border text-center">
+          <p class="text-3xl font-bold text-teal-600">5</p>
+          <p class="text-gray-600">Active Jobs</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border text-center">
+          <p class="text-3xl font-bold text-teal-600">28</p>
+          <p class="text-gray-600">Total Applicants</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border text-center">
+          <p class="text-3xl font-bold text-teal-600">3</p>
+          <p class="text-gray-600">Hires This Month</p>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="bg-white p-6 rounded-xl shadow-sm border">
+        <h3 class="text-lg font-semibold text-gray-900 mb-3">About Us</h3>
+        <p class="text-gray-700">
+          ABC Plumbing Ltd has been serving Nairobi residents for over 10 years. We specialize in residential and commercial plumbing, offering fast, reliable, and affordable services. Our team is fully licensed and insured.
+        </p>
+      </div>
+
+      <!-- Location -->
+      <div class="bg-white p-6 rounded-xl shadow-sm border">
+        <h3 class="text-lg font-semibold text-gray-900 mb-3">Office Location</h3>
+        <div id="map" class="h-64 rounded-lg"></div>
+        <p class="text-sm text-gray-600 mt-2">Westlands, Nairobi • Serving all Nairobi areas</p>
+      </div>
+    </div>
+
+    <!-- Edit Form -->
+    <div id="profileEdit" class="hidden space-y-6">
+      <form class="bg-white p-8 rounded-xl shadow-sm border space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
+            <input type="text" value="ABC Plumbing Ltd" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Contact Phone</label>
+            <input type="tel" value="+254 700 123 456" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+          <input type="email" value="info@abcplumbing.co.ke" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">About Company</label>
+          <textarea rows="4" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 resize-none">
+ABC Plumbing Ltd has been serving Nairobi residents for over 10 years. We specialize in residential and commercial plumbing, offering fast, reliable, and affordable services. Our team is fully licensed and insured.</textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+          <div id="editMap" class="h-64 rounded-lg border"></div>
+          <input type="hidden" id="location" value="-1.2864,36.8172">
+          <p class="text-xs text-gray-500 mt-1">Click map to update office location</p>
+        </div>
+
+        <div class="flex justify-end space-x-4">
+          <button type="button" onclick="toggleEdit()" class="px-6 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+            Cancel
+          </button>
+          <button type="submit" class="px-8 py-3 bg-teal-600 text-white rounded-lg font-medium hover:bg-teal-700">
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg">
+    <div class="flex justify-around py-2">
+      <a href="/employer/dashboard" class="p-3 text-gray-600">
+        <svg class="w-6 h-6 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2L3 7v11a1 1 0 001 1h5v-6h2v6h5a1 1 0 001-1V7l-7-5z"/></svg>
+        <span class="text-xs">Home</span>
+      </a>
+      <a href="/employer/post-job" class="p-3 text-gray-600">
+        <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        <span class="text-xs">Post</span>
+      </a>
+      <a href="/employer/my-jobs" class="p-3 text-gray-600">
+        <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        <span class="text-xs">Jobs</span>
+      </a>
+      <a href="/employer/applicants" class="p-3 text-gray-600">
+        <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span class="text-xs">People</span>
+      </a>
+      <a href="/employer/profile" class="p-3 text-teal-600">
+        <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0H5a2 2 0 00-2 2h18a2 2 0 00-2-2zM9 9h6m-6 4h6"/></svg>
+        <span class="text-xs">Company</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
+  <script>
+    // Toggle Edit
+    function toggleEdit() {
+      document.getElementById('profileView').classList.toggle('hidden');
+      document.getElementById('profileEdit').classList.toggle('hidden');
+      if (!document.getElementById('profileEdit').classList.contains('hidden')) {
+        initEditMap();
+      }
+    }
+
+    // View Map
+    const map = L.map('map').setView([-1.2864, 36.8172], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+    L.marker([-1.2864, 36.8172]).addTo(map).bindPopup('ABC Plumbing Ltd').openPopup();
+
+    // Edit Map
+    function initEditMap() {
+      const editMap = L.map('editMap').setView([-1.2864, 36.8172], 13);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(editMap);
+      let marker = L.marker([-1.2864, 36.8172]).addTo(editMap);
+      editMap.on('click', function(e) {
+        marker.setLatLng(e.latlng);
+        document.getElementById('location').value = `${e.latlng.lat},${e.latlng.lng}`;
+      });
+    }
+  </script>
+</body>
+</html>

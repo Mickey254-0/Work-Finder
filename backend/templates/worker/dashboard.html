@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard – Worker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal: { 50: '#f0fdfa', 600: '#0d9488', 700: '#0f766e' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Desktop Sidebar -->
+  <div class="hidden md:fixed md:inset-y-0 md:left-0 md:w-64 md:bg-white md:shadow-lg md:flex md:flex-col">
+    <div class="p-6">
+      <h2 class="text-2xl font-bold text-teal-700">JobFinder</h2>
+    </div>
+    <nav class="flex-1 px-4 space-y-2">
+      <a href="/worker/dashboard" class="flex items-center p-3 rounded-lg bg-teal-50 text-teal-700 font-medium">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Dashboard
+      </a>
+      <a href="/jobs" class="flex items-center p-3 rounded-lg text-gray-700 hover:bg-teal-50 hover:text-teal-700 transition">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        Find Jobs
+      </a>
+      <a href="/worker/applications" class="flex items-center p-3 rounded-lg text-gray-700 hover:bg-teal-50 hover:text-teal-700 transition">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        Applications
+      </a>
+      <a href="/worker/profile" class="flex items-center p-3 rounded-lg text-gray-700 hover:bg-teal-50 hover:text-teal-700 transition">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        Profile
+      </a>
+    </nav>
+    <div class="p-4 border-t">
+      <a href="/logout" class="flex items-center p-3 text-red-600 hover:bg-red-50 rounded-lg transition">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Logout
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="md:ml-64 p-6">
+    <header class="flex justify-between items-center mb-8">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900">Welcome back, <span class="text-teal-600">John</span>!</h1>
+        <p class="text-gray-600 mt-1">Here are your recommended jobs today.</p>
+      </div>
+      <div class="relative">
+        <button class="p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 00-12 0v3.158c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        </button>
+        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+      </div>
+    </header>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+      <div class="bg-white p-6 rounded-xl shadow-sm border">
+        <p class="text-sm text-gray-600">Applications Sent</p>
+        <p class="text-3xl font-bold text-teal-600 mt-2">12</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow-sm border">
+        <p class="text-sm text-gray-600">Interviews</p>
+        <p class="text-3xl font-bold text-teal-600 mt-2">3</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow-sm border">
+        <p class="text-sm text-gray-600">Earnings (KES)</p>
+        <p class="text-3xl font-bold text-teal-600 mt-2">24,500</p>
+      </div>
+    </div>
+
+    <!-- Job Recommendations -->
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Recommended for You</h2>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <!-- Job Card -->
+      <div class="bg-white p-6 rounded-xl shadow-sm border hover:shadow-md transition cursor-pointer">
+        <div class="flex justify-between items-start mb-3">
+          <h3 class="text-lg font-semibold text-gray-900">Plumbing Assistant</h3>
+          <span class="bg-teal-100 text-teal-700 text-xs px-2 py-1 rounded-full">Daily</span>
+        </div>
+        <p class="text-gray-600 text-sm mb-3">Fix pipes and assist senior plumber in residential jobs.</p>
+        <div class="flex justify-between items-center">
+          <p class="text-lg font-bold text-teal-600">KES 2,500</p>
+          <p class="text-sm text-gray-500">Westlands</p>
+        </div>
+        <button class="mt-4 w-full bg-teal-600 text-white py-2 rounded-lg hover:bg-teal-700 transition">
+          Apply Now
+        </button>
+      </div>
+      <!-- Repeat card for demo -->
+      <div class="bg-white p-6 rounded-xl shadow-sm border hover:shadow-md transition cursor-pointer">
+        <div class="flex justify-between items-start mb-3">
+          <h3 class="text-lg font-semibold text-gray-900">Delivery Rider</h3>
+          <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded-full">Short-term</span>
+        </div>
+        <p class="text-gray-600 text-sm mb-3">Deliver food packages across Nairobi. Bike provided.</p>
+        <div class="flex justify-between items-center">
+          <p class="text-lg font-bold text-teal-600">KES 1,800/day</p>
+          <p class="text-sm text-gray-500">CBD</p>
+        </div>
+        <button class="mt-4 w-full bg-teal-600 text-white py-2 rounded-lg hover:bg-teal-700 transition">
+          Apply Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg">
+    <div class="flex justify-around py-2">
+      <a href="/worker/dashboard" class="p-3 text-teal-600">
+        <svg class="w-6 h-6 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2L3 7v11a1 1 0 001 1h5v-6h2v6h5a1 1 0 001-1V7l-7-5z"/></svg>
+        <span class="text-xs">Home</span>
+      </a>
+      <a href="/jobs" class="p-3 text-gray-600">
+        <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <span class="text-xs">Jobs</span>
+      </a>
+      <a href="/worker/applications" class="p-3 text-gray-600">
+        <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        <span class="text-xs">Apps</span>
+      </a>
+      <a href="/worker/profile" class="p-3 text-gray-600">
+        <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        <span class="text-xs">Profile</span>
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>

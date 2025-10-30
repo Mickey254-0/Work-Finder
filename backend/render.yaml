@@ -1,0 +1,10 @@
+# render.yaml
+services:
+  - type: web
+    name: jobfinder
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn run:app
+    plan: free
+    envVars:
+      PYTHON_VERSION: 3.11.9
